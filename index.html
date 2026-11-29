@@ -2071,6 +2071,8 @@ document.addEventListener("pointerdown", event => {
 });
 
 function soltarCartaz(event) {
+  if (!(event.target instanceof Element)) return;
+
   const cartaz = event.target.closest(".movie");
   if (!cartaz) return;
 
