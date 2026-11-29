@@ -2436,6 +2436,46 @@ function prepararCartazesInterativos() {
     atualizarDetalhesCartaz(card);
   });
 }
+  // ===== BUSCAR IMAGENS DAS CENAS NO TMDB =====
+async function buscarImagensCenas(titulo, card, listaCenas) {
+  try {
+    const categoria = (card.dataset.categoria || "").toLowerCase();
+    const tipo = categoria.includes("filme") ? "movie" : "tv";
+
+    const urlBusca = `https://api.themoviedb.org/3/search/${tipo}?api_key=${TMDB_API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`;
+
+    const resposta = await fetch(urlBusca);
+    const dados = await resposta.json();
+
+    if (!dados.results || dados.results.length === 0) return;
+
+    const tituloNormalizado = titulo.toLowerCase().trim();
+
+    const resultado = dados.results.find(item =>
+      (item.title || item.name || "").toLowerCase().trim() === tituloNormalizado
+    ) || dados.results[0];
+
+    const urlImagens = `https://api.themoviedb.org/3/${tipo}/${resultado.id}/images?api_key=${TMDB_API_KEY}`;
+
+    const respostaImagens = await fetch(urlImagens);
+    const dadosImagens = await respostaImagens.json();
+
+    const imagens = dadosImagens.backdrops || [];
+    const elementos = listaCenas.querySelectorAll(".imagem-cena");
+
+    imagens.slice(0, 2).forEach((imagem, index) => {
+      if (!elementos[index]) return;
+
+      elementos[index].src =
+        `https://image.tmdb.org/t/p/w500${imagem.file_path}`;
+
+      elementos[index].style.display = "block";
+    });
+
+  } catch (erro) {
+    console.error("Erro ao carregar imagens do painel:", erro);
+  }
+}
 
 // Mouse: passar por cima
 document.addEventListener("mouseover", event => {
