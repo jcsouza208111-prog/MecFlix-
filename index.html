@@ -2645,7 +2645,13 @@ function atualizarDetalhesCartaz(card) {
   detalhes.appendChild(sinopse);
   detalhes.appendChild(listaCenas);
 
-  card.appendChild(detalhes);
+card.appendChild(detalhes);
+
+const resumo = card.querySelector(".movie-resumo");
+
+if (resumo) {
+  detalhes.insertBefore(resumo, detalhes.querySelector(".lista-cenas"));
+}
 
   // Busca imagens relacionadas ao título
   buscarImagensCenas(titulo, card, listaCenas);
