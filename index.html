@@ -2666,18 +2666,18 @@ async function buscarImagensCenas(titulo, card, listaCenas) {
   }
 }
 
-// Mouse: passar por cima
-document.addEventListener("mouseover", event => {
-  if (!(event.target instanceof Element)) return;
+// ===== CORREÇÃO DO PISCAR DOS CARTAZES =====
 
-  const card = event.target.closest(".movie");
-  if (!card) return;
+document.querySelectorAll(".movie").forEach(card => {
 
-  // Não ativa com mouse se estiver dentro de outro elemento do mesmo cartaz
-  if (event.relatedTarget instanceof Node &&
-      card.contains(event.relatedTarget)) return;
+  card.addEventListener("mouseenter", () => {
+    card.classList.add("destaque");
+  });
 
-  card.classList.add("destaque");
+  card.addEventListener("mouseleave", () => {
+    card.classList.remove("destaque");
+  });
+
 });
 
 document.addEventListener("mouseout", event => {
