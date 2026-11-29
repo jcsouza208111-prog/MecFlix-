@@ -2647,12 +2647,14 @@ function atualizarDetalhesCartaz(card) {
 
 card.appendChild(detalhes);
 
-const resumo = card.querySelector(".movie-resumo");
+const textoResumo = card.querySelector(".movie-resumo");
 
-if (resumo) {
-  detalhes.insertBefore(resumo, detalhes.querySelector(".lista-cenas"));
+if (textoResumo) {
+  detalhes.insertBefore(
+    textoResumo,
+    detalhes.querySelector(".lista-cenas")
+  );
 }
-
   // Busca imagens relacionadas ao título
   buscarImagensCenas(titulo, card, listaCenas);
 }
