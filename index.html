@@ -2689,12 +2689,14 @@ async function buscarImagensCenas(titulo, card, listaCenas) {
 
 document.querySelectorAll(".movie").forEach(card => {
 
- card.addEventListener("mouseenter", () => {
+card.addEventListener("mouseenter", () => {
   card.classList.add("destaque");
 });
 
 card.addEventListener("mouseleave", () => {
   card.classList.remove("destaque");
+});
+
 });
 document.addEventListener("mouseout", event => {
   if (!(event.target instanceof Element)) return;
