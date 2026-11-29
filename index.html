@@ -1566,9 +1566,11 @@ section.continuar-assistindo {
   }
 }/* ===== CORREÇÃO FINAL DOS CARTAZES ===== */
 
+/* ===== CARTAZ RETANGULAR MECFLIX ===== */
+
 .movie.destaque {
   display: grid !important;
-  grid-template-columns: 280px 1fr !important;
+  grid-template-columns: 280px 470px !important;
   grid-template-rows: 450px !important;
   width: 750px !important;
   min-width: 750px !important;
@@ -1580,6 +1582,8 @@ section.continuar-assistindo {
   z-index: 100 !important;
 }
 
+/* CARTAZ */
+
 .movie.destaque > img {
   width: 280px !important;
   height: 450px !important;
@@ -1588,17 +1592,21 @@ section.continuar-assistindo {
   grid-row: 1 !important;
 }
 
+/* DETALHES */
+
 .movie.destaque .detalhes-cartaz {
   grid-column: 2 !important;
   grid-row: 1 !important;
   width: 470px !important;
   height: 450px !important;
   overflow-y: auto !important;
+  box-sizing: border-box !important;
 }
 
-/* AUMENTAR AS 2 IMAGENS ICÔNICAS */
+/* 2 IMAGENS ICÔNICAS */
 
 .movie.destaque .lista-cenas {
+  display: grid !important;
   grid-template-columns: 180px 180px !important;
   gap: 12px !important;
 }
@@ -1611,57 +1619,39 @@ section.continuar-assistindo {
   object-fit: cover !important;
 }
 
+/* CELULAR */
+
 @media (max-width: 600px) {
   .movie.destaque {
-    width: 450px !important;
-    min-width: 450px !important;
-    max-width: 450px !important;
-    flex-basis: 450px !important;
-    grid-template-columns: 160px 290px !important;
-    grid-template-rows: 350px !important;
-    height: 350px !important;
+    width: 750px !important;
+    min-width: 750px !important;
+    max-width: 750px !important;
+    flex: 0 0 750px !important;
+    grid-template-columns: 280px 470px !important;
+    grid-template-rows: 450px !important;
+    height: 450px !important;
   }
 
   .movie.destaque > img {
-    width: 160px !important;
-    height: 350px !important;
+    width: 280px !important;
+    height: 450px !important;
   }
 
   .movie.destaque .detalhes-cartaz {
-    width: 290px !important;
-    height: 350px !important;
+    width: 470px !important;
+    height: 450px !important;
   }
 
   .movie.destaque .lista-cenas {
-    grid-template-columns: 120px 120px !important;
-    gap: 8px !important;
+    grid-template-columns: 180px 180px !important;
+    gap: 12px !important;
   }
 
   .movie.destaque .imagem-cena {
-    width: 120px !important;
-    height: 100px !important;
-    max-width: 120px !important;
-    max-height: 100px !important;
-  }
-}
-  .movie.destaque {
-    width: 450px !important;
-    min-width: 450px !important;
-    max-width: 450px !important;
-    flex-basis: 450px !important;
-    grid-template-columns: 160px 1fr !important;
-    grid-template-rows: 270px !important;
-    height: 270px !important;
-  }
-
-  .movie.destaque > img {
-    width: 160px !important;
-    height: 270px !important;
-  }
-
-  .movie.destaque .detalhes-cartaz {
-    width: 290px !important;
-    height: 270px !important;
+    width: 180px !important;
+    height: 130px !important;
+    max-width: 180px !important;
+    max-height: 130px !important;
   }
 }
 </style>
