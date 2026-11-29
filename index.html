@@ -1596,6 +1596,24 @@ section.continuar-assistindo {
   object-fit: cover !important;
   margin: 0 !important;
 }
+  /* TEXTO DO CARTAZ DENTRO DO RETÂNGULO */
+.movie.destaque .movie-resumo {
+  display: block !important;
+  position: static !important;
+  order: 1 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin-bottom: 15px !important;
+}
+
+/* ESCONDE A SINOPSE ANTIGA */
+.movie.destaque .sinopse-cartaz {
+  display: none !important;
+}
 
 /* PAINEL DIREITO */
 .movie.destaque .detalhes-cartaz {
@@ -1617,12 +1635,6 @@ section.continuar-assistindo {
 
   background: #141414 !important;
   padding: 15px !important;
-}
-
-/* SINOPSE EM CIMA */
-.movie.destaque .sinopse-cartaz {
-  order: 1 !important;
-  width: 100% !important;
 }
 
 /* CENAS ABAIXO */
