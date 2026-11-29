@@ -2146,8 +2146,7 @@ const observadorCartazes = new MutationObserver(() => {
 observadorCartazes.observe(document.body, {
   childList: true,
   subtree: true
-});{
-
+});
 // Efeito de segurar no cartaz no celular
 document.addEventListener("pointerdown", event => {
   if (!(event.target instanceof Element)) return;
