@@ -2765,6 +2765,87 @@ document.addEventListener("pointercancel", soltarCartaz);
 
 // Preparação inicial
 prepararCartazesInterativos();
+  /* ===== CORREÇÃO UNIFICADA: FILTROS + PESQUISA ===== */
+
+let categoriaSelecionadaMecflix = "todos";
+let pesquisaSelecionadaMecflix = "";
+
+function normalizarMecflix(texto) {
+  return String(texto || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+window.filtrarCatalogo = function(categoria) {
+  categoriaSelecionadaMecflix = normalizarMecflix(categoria);
+
+  if (
+    categoriaSelecionadaMecflix === "filmes" ||
+    categoriaSelecionadaMecflix === "filme"
+  ) {
+    categoriaSelecionadaMecflix = "filme";
+  } else if (
+    categoriaSelecionadaMecflix === "series" ||
+    categoriaSelecionadaMecflix === "serie"
+  ) {
+    categoriaSelecionadaMecflix = "serie";
+  } else if (
+    categoriaSelecionadaMecflix === "animes" ||
+    categoriaSelecionadaMecflix === "anime"
+  ) {
+    categoriaSelecionadaMecflix = "anime";
+  } else {
+    categoriaSelecionadaMecflix = "todos";
+  }
+
+  aplicarFiltrosMecflix();
+};
+
+function aplicarFiltrosMecflix() {
+  const cartazes = document.querySelectorAll("#catalogo .movie");
+
+  cartazes.forEach(cartaz => {
+    const categoriaCartaz = normalizarMecflix(
+      cartaz.getAttribute("data-categoria")
+    );
+
+    const textoCartaz = normalizarMecflix(cartaz.textContent);
+
+    const correspondeCategoria =
+      categoriaSelecionadaMecflix === "todos" ||
+      categoriaCartaz === categoriaSelecionadaMecflix;
+
+    const correspondePesquisa =
+      textoCartaz.includes(pesquisaSelecionadaMecflix);
+
+    cartaz.style.display =
+      correspondeCategoria && correspondePesquisa ? "" : "none";
+  });
+}
+
+/* Pesquisa sincronizada com os filtros */
+
+document.addEventListener("input", function(event) {
+  const campo = event.target;
+
+  if (!(campo instanceof HTMLInputElement)) return;
+
+  const dentroDaPesquisa =
+    campo.closest(".pesquisa-flutuante") ||
+    campo.matches(
+      '#pesquisa, #campoPesquisa, #inputPesquisa, #pesquisaInput, input[placeholder*="Buscar"], input[placeholder*="buscar"]'
+    );
+
+  if (!dentroDaPesquisa) return;
+
+  event.stopImmediatePropagation();
+
+  pesquisaSelecionadaMecflix = normalizarMecflix(campo.value);
+
+  aplicarFiltrosMecflix();
+}, true);
 </script>
 </body>
 </html>
