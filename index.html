@@ -2147,9 +2147,6 @@ observadorCartazes.observe(document.body, {
   childList: true,
   subtree: true
 });{
-  childList: true,
-  subtree: true
-});
 
 // Efeito de segurar no cartaz no celular
 document.addEventListener("pointerdown", event => {
@@ -2177,5 +2174,6 @@ function soltarCartaz(event) {
 document.addEventListener("pointerup", soltarCartaz);
 document.addEventListener("pointercancel", soltarCartaz);
 document.addEventListener("pointerleave", soltarCartaz);
+</script>
 </body>
 </html>
