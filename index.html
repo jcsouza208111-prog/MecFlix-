@@ -1144,6 +1144,65 @@ section.continuar-assistindo {
     flex-direction: column;
     align-items: flex-start;
   }
+}/* ===== EFEITO DE DESTAQUE NOS CARTAZES MECFLIX ===== */
+
+.movie {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center center;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Aumenta o cartaz ao passar o mouse */
+@media (hover: hover) and (pointer: fine) {
+  .movie:hover {
+    transform: scale(1.12);
+    z-index: 20;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Área onde aparece o resumo */
+.movie-resumo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 9px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.95) 25%
+  );
+  color: white;
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Mostra o resumo no PC */
+@media (hover: hover) and (pointer: fine) {
+  .movie:hover .movie-resumo {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Cartaz selecionado no celular */
+.movie.destaque {
+  transform: scale(1.12);
+  z-index: 20;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.movie.destaque .movie-resumo {
+  opacity: 1;
+  visibility: visible;
 }
   </style>
 </head>
@@ -1881,7 +1940,92 @@ function mostrarHistorico() {
     lista.appendChild(card);
   });
 }
-  mostrarHistorico();
+  mostrarHistorico();/* ===== DESTAQUE E RESUMO DOS CARTAZES ===== */
+
+const resumosMecFlix = {
+  "Interestelar": "Em um futuro em que a Terra enfrenta uma grave crise, um grupo de astronautas parte em uma jornada pelo espaço em busca de um novo lar para a humanidade.",
+  "Vingadores Ultimato": "Após uma grande derrota, os heróis sobreviventes tentam encontrar uma maneira de reverter os acontecimentos e salvar o universo.",
+  "Homem-Aranha Sem Volta Para Casa": "Após sua identidade ser revelada, Peter Parker enfrenta consequências inesperadas e uma aventura que atravessa diferentes realidades.",
+  "Batman": "Um vigilante de Gotham investiga uma série de crimes misteriosos e enfrenta a corrupção que domina a cidade.",
+  "Stranger Things": "Em uma pequena cidade, um grupo de amigos se envolve em acontecimentos sobrenaturais após o desaparecimento de um garoto.",
+  "The Walking Dead": "Em um mundo devastado, sobreviventes lutam para encontrar segurança e reconstruir suas vidas diante de uma ameaça constante.",
+  "Breaking Bad": "Um professor de química passa por uma transformação radical ao entrar no mundo do crime para tentar garantir o futuro de sua família.",
+  "The Boys": "Em um mundo onde super-heróis são celebridades poderosas, um grupo decide expor os segredos e abusos daqueles que deveriam ser heróis.",
+  "Jujutsu Kaisen": "Um jovem entra no mundo das maldições e da feitiçaria após se envolver com um objeto amaldiçoado extremamente poderoso.",
+  "Dragon Ball Z": "Goku e seus aliados enfrentam poderosos inimigos em batalhas que colocam em risco a Terra e todo o universo.",
+  "Naruto": "Um jovem ninja sonha em se tornar Hokage enquanto enfrenta desafios, treina e busca reconhecimento em sua vila.",
+  "One Piece": "Monkey D. Luffy parte em uma grande aventura pelos mares para encontrar o lendário tesouro One Piece e se tornar o Rei dos Piratas.",
+  "Bleach": "Ichigo Kurosaki ganha poderes de um ceifador de almas e passa a proteger os humanos de espíritos perigosos.",
+  "JoJo's Bizarre Adventure": "Acompanhe diferentes gerações da família Joestar em aventuras cheias de poderes únicos, batalhas e mistérios.",
+  "Vinland Saga": "Um jovem guerreiro cresce em meio a conflitos e busca um caminho próprio em um mundo marcado por guerras e vingança.",
+  "Dr. Stone": "Após a humanidade ser petrificada, Senku usa a ciência para reconstruir a civilização em um mundo completamente diferente.",
+  "Black Clover": "Asta, um garoto sem poderes mágicos, luta para realizar seu sonho de se tornar o Rei Mago.",
+  "Tokyo Revengers": "Um jovem descobre que pode voltar ao passado e tenta mudar acontecimentos que destruíram a vida de pessoas importantes para ele.",
+  "Haikyuu": "Um jovem apaixonado por vôlei entra para o time de sua escola e busca superar desafios para chegar ao topo do esporte.",
+  "Blue Lock": "Jogadores de futebol participam de um programa intenso criado para formar o atacante mais talentoso do Japão.",
+  "Pokémon": "Um treinador viaja pelo mundo com seus Pokémon, fazendo amigos, enfrentando desafios e buscando se tornar um grande mestre.",
+  "Sailor Moon": "Uma estudante descobre seus poderes mágicos e se transforma em uma guerreira que luta para proteger o mundo.",
+  "Mob Psycho": "Um estudante com poderes psíquicos extraordinários tenta viver uma vida normal enquanto aprende a lidar com suas emoções.",
+  "My Hero Academia": "Em um mundo onde quase todos possuem superpoderes, um garoto sem habilidades especiais luta para realizar o sonho de ser herói."
+};
+
+/* Cria os resumos nos cartazes */
+function adicionarResumosMecFlix() {
+  document.querySelectorAll(".movie").forEach(cartaz => {
+
+    if (cartaz.querySelector(".movie-resumo")) return;
+
+    const tituloElemento = cartaz.querySelector(
+      "h2, h3, .titulo, .movie-title"
+    );
+
+    if (!tituloElemento) return;
+
+    const titulo = tituloElemento.textContent.trim();
+
+    const resumo =
+      resumosMecFlix[titulo] ||
+      "Confira este título na MecFlix e descubra uma história cheia de aventuras, emoções e momentos inesquecíveis.";
+
+    const caixaResumo = document.createElement("div");
+    caixaResumo.className = "movie-resumo";
+    caixaResumo.textContent = resumo;
+
+    cartaz.appendChild(caixaResumo);
+  });
+}
+
+/* Segurar o cartaz no celular */
+document.addEventListener("pointerdown", function(event) {
+  const cartaz = event.target.closest(".movie");
+
+  if (!cartaz || event.pointerType === "mouse") return;
+
+  cartaz.timerDestaque = setTimeout(() => {
+    cartaz.classList.add("destaque");
+  }, 350);
+});
+
+document.addEventListener("pointerup", function(event) {
+  const cartaz = event.target.closest(".movie");
+
+  if (!cartaz) return;
+
+  clearTimeout(cartaz.timerDestaque);
+  cartaz.classList.remove("destaque");
+});
+
+document.addEventListener("pointercancel", function(event) {
+  const cartaz = event.target.closest(".movie");
+
+  if (!cartaz) return;
+
+  clearTimeout(cartaz.timerDestaque);
+  cartaz.classList.remove("destaque");
+});
+
+/* Executa ao carregar */
+adicionarResumosMecFlix();
 </script>
 </body>
 </html>
