@@ -1204,7 +1204,61 @@ section.continuar-assistindo {
   opacity: 1;
   visibility: visible;
 }
-  </style>
+/* ===== DESTAQUE DOS CARTAZES ===== */
+
+.movie {
+  position: relative !important;
+  overflow: hidden !important;
+  transform-origin: center center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito no computador */
+@media (hover: hover) and (pointer: fine) {
+  .movie:hover {
+    transform: scale(1.12) !important;
+    z-index: 50 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .movie:hover .movie-resumo {
+    opacity: 1;
+  }
+}
+
+/* Resumo sobre o cartaz */
+.movie-resumo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.98),
+    rgba(0, 0, 0, 0.85)
+  );
+  color: #fff;
+  padding: 12px 9px;
+  font-size: 11px;
+  line-height: 1.4;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  max-height: 55%;
+  overflow-y: auto;
+}
+
+/* Efeito ao segurar no celular */
+.movie.destaque {
+  transform: scale(1.12) !important;
+  z-index: 50 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.movie.destaque .movie-resumo {
+  opacity: 1;
+}
+</style>
 </head>
 <body>
 <header class="header-mecflix">
