@@ -2755,7 +2755,76 @@ document.addEventListener("pointerup", soltarCartaz);
 document.addEventListener("pointercancel", soltarCartaz);
 
 // Preparação inicial
-prepararCartazesInterativos();
+/* ===== SISTEMA ÚNICO DE FILTRO E PESQUISA MECFLIX =====
+
+   Categoria e pesquisa trabalham juntas.
+   Não deixam um sistema desfazer o outro.
+*/
+
+window.categoriaMecflix = "todos";
+window.textoPesquisaMecflix = "";
+
+window.filtrarCatalogo = function(categoria) {
+  window.categoriaMecflix = categoria;
+  atualizarCatalogoMecflix();
+};
+
+function atualizarCatalogoMecflix() {
+  const cartazes = document.querySelectorAll(".movies .movie");
+
+  cartazes.forEach(cartaz => {
+    const tipo = cartaz.getAttribute("data-categoria");
+
+    const titulo = cartaz.querySelector(".titulo")?.textContent
+      || cartaz.querySelector("h3")?.textContent
+      || cartaz.textContent;
+
+    const categoriaOK =
+      window.categoriaMecflix === "todos" ||
+      tipo === window.categoriaMecflix;
+
+    const pesquisaOK = titulo
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .includes(
+        window.textoPesquisaMecflix
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+      );
+
+    if (categoriaOK && pesquisaOK) {
+      cartaz.classList.remove("hidden");
+    } else {
+      cartaz.classList.add("hidden");
+    }
+  });
+}
+
+/* Pesquisa sincronizada com os filtros */
+
+document.addEventListener("input", function(event) {
+  const campo = event.target;
+
+  if (!(campo instanceof HTMLInputElement)) return;
+
+  if (
+    !campo.closest(".pesquisa-flutuante") &&
+    !campo.matches('input[type="search"]')
+  ) {
+    return;
+  }
+
+  event.stopImmediatePropagation();
+
+  window.textoPesquisaMecflix = campo.value;
+  atualizarCatalogoMecflix();
+
+}, true);
+
+/* ===== FIM DO SISTEMA ===== */
+  prepararCartazesInterativos();
   /* ===== CORREÇÃO UNIFICADA: FILTROS + PESQUISA ===== */
 
 let categoriaSelecionadaMecflix = "todos";
