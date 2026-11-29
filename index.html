@@ -1497,6 +1497,69 @@ section.continuar-assistindo {
   .movie.destaque .sinopse-cartaz {
     overflow-wrap: break-word !important;
   }
+}/* ===== CORREÇÃO DEFINITIVA DOS CARTAZES INTERATIVOS ===== */
+
+.movies {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 15px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 40px 15px !important;
+}
+
+.movie {
+  display: block !important;
+  flex: 0 0 200px !important;
+  width: 200px !important;
+  min-width: 200px !important;
+  position: relative !important;
+  transform: none !important;
+  transition: width .3s ease, flex-basis .3s ease !important;
+}
+
+.movie.destaque {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  flex: 0 0 590px !important;
+  width: 590px !important;
+  min-width: 590px !important;
+  transform: none !important;
+  overflow: visible !important;
+  z-index: 100 !important;
+}
+
+.movie.destaque > img {
+  flex: 0 0 240px !important;
+  width: 240px !important;
+  height: auto !important;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+}
+
+.movie.destaque .detalhes-cartaz {
+  display: block !important;
+  flex: 1 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin-left: 12px !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 600px) {
+  .movie.destaque {
+    flex: 0 0 450px !important;
+    width: 450px !important;
+    min-width: 450px !important;
+  }
+
+  .movie.destaque > img {
+    flex: 0 0 170px !important;
+    width: 170px !important;
+  }
 }
 </style>
 </head>
