@@ -1355,6 +1355,113 @@ section.continuar-assistindo {
     transform: scale(1.02);
   }
 }
+    /* ===== PAINEL LATERAL DO CARTAZ SELECIONADO ===== */
+
+.movie.destaque {
+  flex-basis: 590px !important;
+  width: 590px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  overflow: visible !important;
+  z-index: 50 !important;
+}
+
+/* Capa ampliada à esquerda */
+.movie.destaque > img {
+  width: 240px !important;
+  flex: 0 0 240px !important;
+  height: auto !important;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+}
+
+/* Painel de texto à direita */
+.movie .detalhes-cartaz {
+  display: none;
+}
+
+.movie.destaque .detalhes-cartaz {
+  display: block !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  background: #151515;
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Título */
+.detalhes-cartaz h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+/* Sinopse */
+.detalhes-cartaz .sinopse-cartaz {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+/* Duas imagens lado a lado */
+.lista-cenas {
+  display: grid;
+  grid-template-columns: repeat(2, 90px);
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: start;
+}
+
+.imagem-cena {
+  width: 90px !important;
+  height: 90px !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+  background: #222;
+}
+
+/* Não deixa as miniaturas esticarem */
+.imagem-cena {
+  max-width: 90px;
+  max-height: 90px;
+}
+/* Imagens não encontradas ficam ocultas */
+.imagem-cena[src=""] {
+  display: none;
+}
+
+/* Celular */
+@media (max-width: 760px) {
+  .movie.destaque {
+    flex-basis: 470px !important;
+    width: 470px !important;
+  }
+
+  .movie.destaque > img {
+    width: 180px !important;
+    flex-basis: 180px !important;
+  }
+
+  .movie.destaque .detalhes-cartaz {
+    padding: 10px;
+  }
+
+  .detalhes-cartaz h3 {
+    font-size: 16px;
+  }
+
+  .detalhes-cartaz .sinopse-cartaz {
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 <body>
@@ -2278,6 +2385,7 @@ function obterResumoCartaz(card) {
 
   return { titulo, resumo };
 }
+// ===== PAINEL COM SINOPSE E IMAGENS =====
 
 function atualizarDetalhesCartaz(card) {
   if (card.querySelector(".detalhes-cartaz")) return;
@@ -2287,18 +2395,39 @@ function atualizarDetalhesCartaz(card) {
   const detalhes = document.createElement("div");
   detalhes.className = "detalhes-cartaz";
 
+  // Título
   const nome = document.createElement("h3");
   nome.textContent = titulo;
 
+  // Sinopse
   const sinopse = document.createElement("p");
   sinopse.className = "sinopse-cartaz";
   sinopse.textContent =
     resumo || "Sinopse indisponível no momento.";
 
+  // Espaço para as duas imagens
+  const listaCenas = document.createElement("div");
+  listaCenas.className = "lista-cenas";
+
+  for (let i = 0; i < 2; i++) {
+    const imagem = document.createElement("img");
+
+    imagem.className = "imagem-cena";
+    imagem.alt = `Imagem de ${titulo}`;
+    imagem.loading = "lazy";
+
+    listaCenas.appendChild(imagem);
+  }
+
+  // Montagem do painel
   detalhes.appendChild(nome);
   detalhes.appendChild(sinopse);
+  detalhes.appendChild(listaCenas);
 
   card.appendChild(detalhes);
+
+  // Busca imagens relacionadas ao título
+  buscarImagensCenas(titulo, card, listaCenas);
 }
 
 // Prepara os cartazes
