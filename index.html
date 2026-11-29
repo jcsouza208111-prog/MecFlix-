@@ -1258,6 +1258,104 @@ section.continuar-assistindo {
 .movie.destaque .movie-resumo {
   opacity: 1;
 }
+    /* ===== CARTAZES INTERATIVOS ESTILO NETFLIX ===== */
+
+.movies {
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 35px 15px 100px;
+}
+
+.movie {
+  position: relative;
+  flex: 0 0 200px;
+  width: 200px;
+  overflow: visible;
+  z-index: 1;
+  transition:
+    transform .35s ease,
+    width .35s ease,
+    flex-basis .35s ease,
+    opacity .35s ease;
+}
+
+.movie img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: filter .35s ease;
+}
+
+/* Cartaz selecionado */
+.movie.destaque {
+  flex-basis: 340px;
+  width: 340px;
+  z-index: 20;
+  transform: scale(1.04);
+}
+
+/* Escurece os cartazes que não estão selecionados */
+.movies:has(.movie.destaque) .movie:not(.destaque) {
+  opacity: .65;
+}
+
+/* Área de informações */
+.detalhes-cartaz {
+  display: none;
+  background: #141414;
+  color: white;
+  padding: 12px;
+  border-radius: 0 0 10px 10px;
+  animation: aparecerResumo .25s ease;
+}
+
+.movie.destaque .detalhes-cartaz {
+  display: block;
+}
+
+.detalhes-cartaz h3 {
+  font-size: 19px;
+  margin: 0 0 8px;
+  color: white;
+}
+
+.detalhes-cartaz .info-cartaz {
+  color: #bdbdbd;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.detalhes-cartaz .sinopse-cartaz {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@keyframes aparecerResumo {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Celular */
+@media (max-width: 760px) {
+  .movie.destaque {
+    flex-basis: 280px;
+    width: 280px;
+    transform: scale(1.02);
+  }
+}
 </style>
 </head>
 <body>
@@ -2147,32 +2245,130 @@ observadorCartazes.observe(document.body, {
   childList: true,
   subtree: true
 });
-// Efeito de segurar no cartaz no celular
-document.addEventListener("pointerdown", event => {
+// ===== CARTAZES INTERATIVOS MECFLIX =====
+
+function obterResumoCartaz(card) {
+  const titulo =
+    card.querySelector("strong")?.textContent.trim() ||
+    card.querySelector("h3")?.textContent.trim() ||
+    "Título";
+
+  let resumo = "";
+
+  // Busca o resumo individual do título
+  if (typeof resumosMecFlix !== "undefined") {
+    resumo = resumosMecFlix[titulo] || "";
+  }
+
+  // Caso o resumo esteja guardado em outro elemento do próprio cartaz
+  if (!resumo) {
+    resumo =
+      card.querySelector(".sinopse")?.textContent ||
+      card.querySelector(".resumo")?.textContent ||
+      "";
+  }
+
+  // Se o resumo for um objeto, tenta extrair o texto
+  if (typeof resumo === "object" && resumo !== null) {
+    resumo =
+      resumo.sinopse ||
+      resumo.resumo ||
+      resumo.overview ||
+      "";
+  }
+
+  return { titulo, resumo };
+}
+
+function atualizarDetalhesCartaz(card) {
+  if (card.querySelector(".detalhes-cartaz")) return;
+
+  const { titulo, resumo } = obterResumoCartaz(card);
+
+  const detalhes = document.createElement("div");
+  detalhes.className = "detalhes-cartaz";
+
+  const nome = document.createElement("h3");
+  nome.textContent = titulo;
+
+  const sinopse = document.createElement("p");
+  sinopse.className = "sinopse-cartaz";
+  sinopse.textContent =
+    resumo || "Sinopse indisponível no momento.";
+
+  detalhes.appendChild(nome);
+  detalhes.appendChild(sinopse);
+
+  card.appendChild(detalhes);
+}
+
+// Prepara os cartazes
+function prepararCartazesInterativos() {
+  document.querySelectorAll(".movie").forEach(card => {
+    atualizarDetalhesCartaz(card);
+  });
+}
+
+// Mouse: passar por cima
+document.addEventListener("mouseover", event => {
   if (!(event.target instanceof Element)) return;
 
-  const cartaz = event.target.closest(".movie");
-  if (!cartaz || event.pointerType === "mouse") return;
+  const card = event.target.closest(".movie");
+  if (!card) return;
 
-  cartaz._timerResumo = setTimeout(() => {
-    cartaz.classList.add("destaque");
+  // Não ativa com mouse se estiver dentro de outro elemento do mesmo cartaz
+  if (event.relatedTarget instanceof Node &&
+      card.contains(event.relatedTarget)) return;
+
+  card.classList.add("destaque");
+});
+
+document.addEventListener("mouseout", event => {
+  if (!(event.target instanceof Element)) return;
+
+  const card = event.target.closest(".movie");
+  if (!card) return;
+
+  if (event.relatedTarget instanceof Node &&
+      card.contains(event.relatedTarget)) return;
+
+  card.classList.remove("destaque");
+});
+
+// Celular: segurar o dedo
+let timerCartaz = null;
+let cartazSegurado = null;
+
+document.addEventListener("pointerdown", event => {
+  if (!(event.target instanceof Element)) return;
+  if (event.pointerType === "mouse") return;
+
+  const card = event.target.closest(".movie");
+  if (!card) return;
+
+  cartazSegurado = card;
+
+  timerCartaz = setTimeout(() => {
+    card.classList.add("destaque");
   }, 350);
 });
 
-// Retira o destaque quando soltar
-function soltarCartaz(event) {
-  if (!(event.target instanceof Element)) return;
+// Soltar o dedo
+function soltarCartaz() {
+  clearTimeout(timerCartaz);
+  timerCartaz = null;
 
-  const cartaz = event.target.closest(".movie");
-  if (!cartaz) return;
-
-  clearTimeout(cartaz._timerResumo);
-  cartaz.classList.remove("destaque");
+  if (cartazSegurado) {
+    cartazSegurado.classList.remove("destaque");
+    cartazSegurado = null;
+  }
 }
 
 document.addEventListener("pointerup", soltarCartaz);
 document.addEventListener("pointercancel", soltarCartaz);
-document.addEventListener("pointerleave", soltarCartaz);
+
+// Preparação inicial
+prepararCartazesInterativos();
 </script>
 </body>
 </html>
