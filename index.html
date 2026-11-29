@@ -2885,6 +2885,25 @@ document.addEventListener("input", function(event) {
 
   aplicarFiltrosMecflix();
 }, true);
+  // ===== CONECTAR MENU AOS FILTROS =====
+
+document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
+
+  link.addEventListener("click", function() {
+
+    const categoria = this.dataset.filtro;
+
+    window.filtrarCatalogo(categoria);
+
+    document.querySelectorAll(".navlinks a").forEach(a => {
+      a.classList.remove("ativo");
+    });
+
+    this.classList.add("ativo");
+
+  });
+
+});
 </script>
 </body>
 </html>
