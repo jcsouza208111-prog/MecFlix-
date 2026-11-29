@@ -1575,19 +1575,74 @@ section.continuar-assistindo {
 
 .movie.destaque {
   display: grid !important;
-  grid-template-columns: 200px 1fr !important;
-  grid-template-rows: 300px !important;
-  width: 590px !important;
-  min-width: 590px !important;
-  max-width: 590px !important;
-  height: 300px !important;
-  flex: 0 0 590px !important;
+  grid-template-columns: 230px 1fr !important;
+  grid-template-rows: 350px !important;
+  width: 700px !important;
+  min-width: 700px !important;
+  max-width: 700px !important;
+  height: 350px !important;
+  flex: 0 0 700px !important;
   transform: none !important;
   overflow: hidden !important;
   z-index: 100 !important;
   box-sizing: border-box !important;
 }
 
+.movie.destaque > img {
+  width: 230px !important;
+  height: 350px !important;
+  object-fit: cover !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+
+.movie.destaque .detalhes-cartaz {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 470px !important;
+  height: 350px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 15px !important;
+  background: #151515 !important;
+  color: white !important;
+}
+
+.movie.destaque .lista-cenas {
+  display: grid !important;
+  grid-template-columns: 90px 90px !important;
+  gap: 8px !important;
+}
+
+.movie.destaque .imagem-cena {
+  width: 90px !important;
+  height: 90px !important;
+  object-fit: cover !important;
+}
+
+@media (max-width: 600px) {
+  .movie.destaque {
+    width: 450px !important;
+    min-width: 450px !important;
+    max-width: 450px !important;
+    flex-basis: 450px !important;
+    grid-template-columns: 160px 1fr !important;
+    grid-template-rows: 270px !important;
+    height: 270px !important;
+  }
+
+  .movie.destaque > img {
+    width: 160px !important;
+    height: 270px !important;
+  }
+
+  .movie.destaque .detalhes-cartaz {
+    width: 290px !important;
+    height: 270px !important;
+  }
+}
 .movie.destaque > img {
   width: 200px !important;
   height: 300px !important;
