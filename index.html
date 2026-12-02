@@ -2771,33 +2771,29 @@ function atualizarCatalogoMecflix() {
   cartazes.forEach(cartaz => {
     const tipo = cartaz.getAttribute("data-categoria");
 
-    const titulo = cartaz.querySelector(".titulo")?.textContent
-      || cartaz.querySelector("h3")?.textContent
-      || cartaz.textContent;
+    const texto = cartaz.textContent
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    const pesquisa = (window.textoPesquisaMecflix || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
 
     const categoriaOK =
       window.categoriaMecflix === "todos" ||
       tipo === window.categoriaMecflix;
 
-    const pesquisaOK = titulo
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .includes(
-        window.textoPesquisaMecflix
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-      );
+    const pesquisaOK = texto.includes(pesquisa);
 
-    if (categoriaOK && pesquisaOK) {
-      cartaz.classList.remove("hidden");
-    } else {
-      cartaz.classList.add("hidden");
-    }
+    cartaz.style.setProperty(
+      "display",
+      categoriaOK && pesquisaOK ? "" : "none",
+      "important"
+    );
   });
 }
-
 /* Pesquisa sincronizada com os filtros */
 
 
