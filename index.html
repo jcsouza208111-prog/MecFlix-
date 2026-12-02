@@ -1,4 +1,4 @@
-f<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -1760,6 +1760,33 @@ box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
   }
+}
+  /* ===== AJUSTE DEFINITIVO DA LARGURA ===== */
+
+.movie.destaque {
+  width: min(750px, calc(100vw - 60px)) !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 60px) !important;
+  flex: 0 0 min(750px, calc(100vw - 60px)) !important;
+
+  grid-template-columns: 37.33% minmax(0, 1fr) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.movie.destaque > img {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 450px !important;
+  box-sizing: border-box !important;
+}
+
+.movie.destaque .detalhes-cartaz {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 </style>
 </head>
