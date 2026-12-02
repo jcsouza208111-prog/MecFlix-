@@ -2751,59 +2751,13 @@ document.addEventListener("pointerup", soltarCartaz);
 document.addEventListener("pointercancel", soltarCartaz);
 
 // Preparação inicial
-/* ===== SISTEMA ÚNICO DE FILTRO E PESQUISA MECFLIX =====
+/* ===== INICIALIZAÇÃO DOS CARTAZES ===== */
+prepararCartazesInterativos();
 
-   Categoria e pesquisa trabalham juntas.
-   Não deixam um sistema desfazer o outro.
-*/
+/* ===== FILTROS E PESQUISA MECFLIX ===== */
 
 window.categoriaMecflix = "todos";
 window.textoPesquisaMecflix = "";
-
-window.filtrarCatalogo = function(categoria) {
-  window.categoriaMecflix = categoria;
-  atualizarCatalogoMecflix();
-};
-
-function atualizarCatalogoMecflix() {
-  const cartazes = document.querySelectorAll(".movies .movie");
-
-  cartazes.forEach(cartaz => {
-    const tipo = cartaz.getAttribute("data-categoria");
-
-    const texto = cartaz.textContent
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-
-    const pesquisa = (window.textoPesquisaMecflix || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-
-    const categoriaOK =
-      window.categoriaMecflix === "todos" ||
-      tipo === window.categoriaMecflix;
-
-    const pesquisaOK = texto.includes(pesquisa);
-
-    cartaz.style.setProperty(
-      "display",
-      categoriaOK && pesquisaOK ? "" : "none",
-      "important"
-    );
-  });
-}
-/* Pesquisa sincronizada com os filtros */
-
-
-
-/* ===== FIM DO SISTEMA ===== */
-  prepararCartazesInterativos();
- /* ===== FILTROS MECFLIX — VERSÃO ÚNICA ===== */
-
-let categoriaSelecionadaMecflix = "todos";
-let pesquisaSelecionadaMecflix = "";
 
 function normalizarMecflix(texto) {
   return String(texto || "")
@@ -2813,63 +2767,34 @@ function normalizarMecflix(texto) {
     .trim();
 }
 
-// FILTRAR FILMES, SÉRIES, ANIMES OU TODOS
-window.filtrarCatalogo = function(categoria) {
-  categoriaSelecionadaMecflix = normalizarMecflix(categoria);
-
-  if (categoriaSelecionadaMecflix === "filmes") {
-    categoriaSelecionadaMecflix = "filme";
-  }
-
-  if (categoriaSelecionadaMecflix === "series") {
-    categoriaSelecionadaMecflix = "serie";
-  }
-
-  if (categoriaSelecionadaMecflix === "animes") {
-    categoriaSelecionadaMecflix = "anime";
-  }
-
-  if (
-    !["filme", "serie", "anime"].includes(
-      categoriaSelecionadaMecflix
-    )
-  ) {
-    categoriaSelecionadaMecflix = "todos";
-  }
-
-  aplicarFiltrosMecflix();
-};
-
-// APLICAR CATEGORIA + PESQUISA
-function aplicarFiltrosMecflix() {
-  const cartazes = document.querySelectorAll("#catalogo .movie");
+function atualizarCatalogoMecflix() {
+  const cartazes = document.querySelectorAll("#catalogo .movies .movie");
+  const categoriaEscolhida = window.categoriaMecflix;
+  const pesquisa = normalizarMecflix(window.textoPesquisaMecflix);
 
   cartazes.forEach(cartaz => {
     const categoriaCartaz = normalizarMecflix(
       cartaz.getAttribute("data-categoria")
     );
 
-    const titulo = normalizarMecflix(cartaz.textContent);
+    const titulo = normalizarMecflix(
+      cartaz.querySelector("strong")?.textContent || cartaz.textContent
+    );
 
     const categoriaOK =
-      categoriaSelecionadaMecflix === "todos" ||
-      categoriaCartaz === categoriaSelecionadaMecflix;
+      categoriaEscolhida === "todos" ||
+      categoriaCartaz === categoriaEscolhida;
 
-    const pesquisaOK =
-      titulo.includes(pesquisaSelecionadaMecflix);
+    const pesquisaOK = titulo.includes(pesquisa);
 
-  
-/* ===== FILTROS MECFLIX CORRIGIDOS ===== */
-
-let categoriaSelecionadaMecflix = "todos";
-let pesquisaSelecionadaMecflix = "";
-
-function normalizarMecflix(texto) {
-  return String(texto || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
+    if (categoriaOK && pesquisaOK) {
+      cartaz.classList.remove("hidden");
+      cartaz.style.removeProperty("display");
+    } else {
+      cartaz.classList.add("hidden");
+      cartaz.style.setProperty("display", "none", "important");
+    }
+  });
 }
 
 window.filtrarCatalogo = function(categoria) {
@@ -2879,89 +2804,32 @@ window.filtrarCatalogo = function(categoria) {
   if (categoria === "series") categoria = "serie";
   if (categoria === "animes") categoria = "anime";
 
-  categoriaSelecionadaMecflix = categoria;
-  aplicarFiltrosMecflix();
+  if (!["todos", "filme", "serie", "anime"].includes(categoria)) {
+    categoria = "todos";
+  }
+
+  window.categoriaMecflix = categoria;
+  atualizarCatalogoMecflix();
 };
 
-function aplicarFiltrosMecflix() {
-  const cartazes = document.querySelectorAll("#catalogo .movie");
-
-  cartazes.forEach(cartaz => {
-    const categoriaCartaz = normalizarMecflix(
-      cartaz.getAttribute("data-categoria")
-    );
-
-    const textoCartaz = normalizarMecflix(cartaz.textContent);
-
-    const categoriaOK =
-      categoriaSelecionadaMecflix === "todos" ||
-      categoriaCartaz === categoriaSelecionadaMecflix;
-
-    const pesquisaOK =
-      textoCartaz.includes(pesquisaSelecionadaMecflix);
-
-    if (categoriaOK && pesquisaOK) {
-      cartaz.style.setProperty("display", "block", "important");
-    } else {
-      cartaz.style.setProperty("display", "none", "important");
-    }
-  });
+function pesquisarCatalogo(texto) {
+  window.textoPesquisaMecflix = normalizarMecflix(texto);
+  atualizarCatalogoMecflix();
 }
 
-/* Pesquisa */
-document.addEventListener("input", function(event) {
-  const campo = event.target;
-
-  if (!(campo instanceof HTMLInputElement)) return;
-  if (!campo.closest(".pesquisa-flutuante")) return;
-
-  pesquisaSelecionadaMecflix = normalizarMecflix(campo.value);
-  aplicarFiltrosMecflix();
-}, true);
-
-/* Botões do menu */
 document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
   link.addEventListener("click", function() {
     window.filtrarCatalogo(this.dataset.filtro);
-  });
-});
 
-/* ===== FIM DOS FILTROS ===== */
-
-// CONECTAR OS BOTÕES DO MENU
-document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
-  link.addEventListener("click", function() {
-    const categoria = this.dataset.filtro;
-
-    window.filtrarCatalogo(categoria);
-
-    document.querySelectorAll(".navlinks a").forEach(a => {
-      a.classList.remove("ativo");
+    document.querySelectorAll(".navlinks a").forEach(item => {
+      item.classList.remove("ativo");
     });
 
     this.classList.add("ativo");
   });
 });
 
-// CONECTAR A PESQUISA
-document.addEventListener("input", function(event) {
-  const campo = event.target;
-
-  if (!(campo instanceof HTMLInputElement)) return;
-
-  const pesquisa = campo.closest(".pesquisa-flutuante");
-
-  if (!pesquisa) return;
-
-  event.stopImmediatePropagation();
-
-  pesquisaSelecionadaMecflix = normalizarMecflix(campo.value);
-
-  aplicarFiltrosMecflix();
-}, true);
-
-// INICIAR MOSTRANDO TODOS
-aplicarFiltrosMecflix();
+atualizarCatalogoMecflix();
 </script>
 </body>
 </html>
