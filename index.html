@@ -2500,6 +2500,68 @@ botaoFavorito.onclick = function(event) {
 card.appendChild(botaoFavorito);
   catalogo.appendChild(card);
 }); 
+  
+// ===== RANKINGS TOP 10 MECFLIX =====
+
+function carregarTop10(categoria, id) {
+  const lista = document.getElementById(id);
+  if (!lista) return;
+
+  const titulos = novosTitulos
+    .filter(item => item[1] === categoria)
+    .slice(0, 10);
+
+  titulos.forEach(([titulo]) => {
+
+    const cardOriginal = [...document.querySelectorAll(".movie")]
+      .find(card =>
+        card.dataset.categoria === categoria &&
+        card.querySelector("strong")?.textContent.trim() === titulo
+      );
+
+    if (!cardOriginal) return;
+
+    const imagemOriginal = cardOriginal.querySelector("img");
+    if (!imagemOriginal) return;
+
+    const item = document.createElement("article");
+    item.className = "item-top10";
+
+    const numero = document.createElement("span");
+    numero.className = "numero-top10";
+    numero.textContent = lista.children.length + 1;
+
+    const imagem = document.createElement("img");
+    imagem.src = imagemOriginal.src;
+    imagem.alt = titulo;
+    imagem.loading = "lazy";
+
+    // Atualiza a capa quando o catálogo corrigir a imagem
+    const observador = new MutationObserver(() => {
+      imagem.src = imagemOriginal.src;
+    });
+
+    observador.observe(imagemOriginal, {
+      attributes: true,
+      attributeFilter: ["src"]
+    });
+
+    const nome = document.createElement("div");
+    nome.className = "nome-top10";
+    nome.textContent = titulo;
+
+    item.append(numero, imagem, nome);
+
+    item.onclick = () => cardOriginal.click();
+
+    lista.appendChild(item);
+  });
+}
+
+carregarTop10("filme", "top10Filmes");
+carregarTop10("serie", "top10Series");
+carregarTop10("anime", "top10Animes");
+
   // ===== SISTEMA DE AVALIAÇÃO MECFLIX =====
 function adicionarAvaliacoes() {
   document.querySelectorAll(".movie").forEach(card => {
