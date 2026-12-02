@@ -1801,6 +1801,96 @@ box-sizing: border-box !important;
     filter: none !important;
   }
 }
+/* ===== TOP 10 MECFLIX ===== */
+
+.top10 {
+  background: #080808;
+  padding: 45px 0;
+}
+
+.top10-sub {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.lista-top10 {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 10px 30px;
+  scroll-behavior: smooth;
+}
+
+.item-top10 {
+  flex: 0 0 190px;
+  position: relative;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.item-top10:hover {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.numero-top10 {
+  position: absolute;
+  left: -12px;
+  bottom: -15px;
+  font-size: 115px;
+  font-weight: 900;
+  line-height: 1;
+  color: #080808;
+  -webkit-text-stroke: 2px #f5bd35;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.item-top10 img {
+  width: 155px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-left: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.5);
+}
+
+.nome-top10 {
+  margin: 12px 0 0 30px;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+  max-width: 155px;
+}
+
+.lista-top10::-webkit-scrollbar {
+  height: 6px;
+}
+
+.lista-top10::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+@media(max-width:760px) {
+  .item-top10 {
+    flex: 0 0 155px;
+  }
+
+  .item-top10 img {
+    width: 125px;
+  }
+
+  .numero-top10 {
+    font-size: 95px;
+  }
+
+  .nome-top10 {
+    font-size: 12px;
+    max-width: 125px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1881,6 +1971,16 @@ box-sizing: border-box !important;
     </div>
   </div>
 </section>
+  
+<!-- ===== TOP 10 MECFLIX ===== -->
+<section class="top10">
+  <div class="wrap">
+    <h2 class="section-title">🔥 TOP 10 DA MECFLIX</h2>
+    <p class="top10-sub">Os títulos que estão em destaque!</p>
+    <div class="lista-top10" id="listaTop10"></div>
+  </div>
+</section>
+
 <!-- ===== CONTINUAR ASSISTINDO ===== -->
 <section class="continuar-assistindo" id="continuarAssistindo">
   <div class="wrap">
@@ -2375,7 +2475,8 @@ botaoFavorito.onclick = function(event) {
 
 card.appendChild(botaoFavorito);
   catalogo.appendChild(card);
-});// ===== SISTEMA DE AVALIAÇÃO MECFLIX =====
+}); 
+  // ===== SISTEMA DE AVALIAÇÃO MECFLIX =====
 function adicionarAvaliacoes() {
   document.querySelectorAll(".movie").forEach(card => {
     if (card.querySelector(".avaliacao-publico")) return;
@@ -2948,6 +3049,71 @@ document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
 });
 
 atualizarCatalogoMecflix();
+  
+// ===== TOP 10 MECFLIX =====
+
+const titulosTop10 = [
+  ["Interestelar", "filme"],
+  ["Breaking Bad", "serie"],
+  ["One Piece", "anime"],
+  ["Vingadores: Ultimato", "filme"],
+  ["Stranger Things", "serie"],
+  ["Jujutsu Kaisen", "anime"],
+  ["Batman", "filme"],
+  ["The Boys", "serie"],
+  ["Dragon Ball Z", "anime"],
+  ["Homem-Aranha: Sem Volta Para Casa", "filme"]
+];
+
+async function carregarTop10() {
+  const lista = document.getElementById("listaTop10");
+
+  if (!lista) return;
+
+  for (let i = 0; i < titulosTop10.length; i++) {
+    const [titulo, categoria] = titulosTop10[i];
+
+    const tipo = categoria === "filme" ? "movie" : "tv";
+
+    const item = document.createElement("div");
+    item.className = "item-top10";
+
+    item.innerHTML = `
+      <span class="numero-top10">${i + 1}</span>
+      <img src="https://placehold.co/500x750/181818/ffffff?text=Carregando"
+           alt="${titulo}">
+      <div class="nome-top10">${titulo}</div>
+    `;
+
+    lista.appendChild(item);
+
+    try {
+      const resposta = await fetch(
+        `https://api.themoviedb.org/3/search/${tipo}?api_key=${TMDB_API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
+      );
+
+      const dados = await resposta.json();
+
+      if (dados.results && dados.results.length > 0) {
+        const resultado = dados.results.find(r =>
+          (r.title || r.name || "").toLowerCase() === titulo.toLowerCase()
+        ) || dados.results[0];
+
+        if (resultado.poster_path) {
+          item.querySelector("img").src =
+            "https://image.tmdb.org/t/p/w500" + resultado.poster_path;
+        }
+      }
+    } catch (erro) {
+      console.error("Erro no TOP 10:", titulo, erro);
+    }
+
+    item.onclick = () => buscarTrailer(titulo, categoria);
+  }
+}
+
+carregarTop10();
+
 </script>
 </body>
 </html>
