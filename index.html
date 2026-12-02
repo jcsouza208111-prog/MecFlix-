@@ -1788,6 +1788,19 @@ box-sizing: border-box !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
+  /* ===== CORREÇÃO DOS CARTAZES PISCANDO ===== */
+
+@media (hover: hover) and (pointer: fine) {
+  .movie:hover {
+    transform: none !important;
+    transition: box-shadow 0.2s ease !important;
+  }
+
+  .movie:hover img {
+    transform: none !important;
+    filter: none !important;
+  }
+}
 </style>
 </head>
 <body>
