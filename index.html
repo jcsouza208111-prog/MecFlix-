@@ -1734,6 +1734,33 @@ box-sizing: border-box !important;
   padding: 0 !important;
   margin: 0 0 12px !important;
 }
+  /* CORREÇÃO DA LARGURA DO CARTAZ DESTAQUE */
+
+.movie.destaque {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr) !important;
+  box-sizing: border-box !important;
+}
+
+.movie.destaque .detalhes-cartaz {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+  .movie.destaque {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr) !important;
+  }
+
+  .movie.destaque > img {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
 </style>
 </head>
 <body>
