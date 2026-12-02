@@ -2501,6 +2501,7 @@ card.appendChild(botaoFavorito);
   catalogo.appendChild(card);
 }); 
   
+
 // ===== RANKINGS TOP 10 MECFLIX =====
 
 function carregarTop10(categoria, id) {
@@ -2511,18 +2512,12 @@ function carregarTop10(categoria, id) {
     .filter(item => item[1] === categoria)
     .slice(0, 10);
 
-  titulos.forEach(([titulo]) => {
-
+  titulos.forEach(([titulo, tipo, poster]) => {
     const cardOriginal = [...document.querySelectorAll(".movie")]
       .find(card =>
         card.dataset.categoria === categoria &&
         card.querySelector("strong")?.textContent.trim() === titulo
       );
-
-    if (!cardOriginal) return;
-
-    const imagemOriginal = cardOriginal.querySelector("img");
-    if (!imagemOriginal) return;
 
     const item = document.createElement("article");
     item.className = "item-top10";
@@ -2532,28 +2527,42 @@ function carregarTop10(categoria, id) {
     numero.textContent = lista.children.length + 1;
 
     const imagem = document.createElement("img");
-    imagem.src = imagemOriginal.src;
+
+    // Usa a capa do catálogo ou o endereço original do cartaz
+    imagem.src = cardOriginal?.querySelector("img")?.src ||
+      "https://image.tmdb.org/t/p/w500/" + poster;
+
     imagem.alt = titulo;
     imagem.loading = "lazy";
 
-    // Atualiza a capa quando o catálogo corrigir a imagem
-    const observador = new MutationObserver(() => {
-      imagem.src = imagemOriginal.src;
-    });
+    imagem.onerror = function() {
+      this.src = "https://placehold.co/500x750/181818/ffffff?text=" +
+        encodeURIComponent(titulo);
+    };
 
-    observador.observe(imagemOriginal, {
-      attributes: true,
-      attributeFilter: ["src"]
-    });
+    // Acompanha possíveis correções da capa no catálogo
+    if (cardOriginal) {
+      const imagemOriginal = cardOriginal.querySelector("img");
+
+      if (imagemOriginal) {
+        const observador = new MutationObserver(() => {
+          imagem.src = imagemOriginal.src;
+        });
+
+        observador.observe(imagemOriginal, {
+          attributes: true,
+          attributeFilter: ["src"]
+        });
+      }
+
+      item.onclick = () => cardOriginal.click();
+    }
 
     const nome = document.createElement("div");
     nome.className = "nome-top10";
     nome.textContent = titulo;
 
     item.append(numero, imagem, nome);
-
-    item.onclick = () => cardOriginal.click();
-
     lista.appendChild(item);
   });
 }
