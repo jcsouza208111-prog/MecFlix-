@@ -1783,47 +1783,37 @@ box-sizing: border-box !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-  /* ===== CORREÇÃO DOS CARTAZES PISCANDO ===== */
+  /* ===== CARTAZES: ANIMAÇÃO E DESTAQUE ===== */
+
+.movie {
+  transition: transform .3s ease, box-shadow .3s ease,
+              width .3s ease, flex-basis .3s ease !important;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .movie:hover {
-    transform: none !important;
-    transition: box-shadow 0.2s ease !important;
+    transform: translateY(-5px) scale(1.02) !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,.4) !important;
   }
 
   .movie:hover img {
-    transform: none !important;
-    filter: none !important;
+    transform: scale(1.02) !important;
+    filter: brightness(1.05) !important;
   }
-}
-  /* ===== CORREÇÃO DEFINITIVA DO PISCA-PISCA ===== */
-
-.movie {
-  transform: none !important;
-  transition: width .3s ease, flex-basis .3s ease !important;
-}
-
-.movie:hover {
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-.movie:hover img {
-  transform: none !important;
-  filter: none !important;
 }
 
 .movie.destaque {
-  transform: none !important;
+  transform: scale(1.05) !important;
+  z-index: 20 !important;
+  overflow: visible !important;
 }
 
 .movie.destaque:hover {
-  transform: none !important;
+  transform: scale(1.05) !important;
 }
-    /* ===== TESTE PARA ESTABILIZAR O HOVER ===== */
 
 .movie-resumo {
-  pointer-events: none !important;
+  pointer-events: auto !important;
 }
 </style>
 </head>
