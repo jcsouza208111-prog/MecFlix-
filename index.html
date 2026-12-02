@@ -2804,7 +2804,7 @@ function atualizarCatalogoMecflix() {
 
 /* ===== FIM DO SISTEMA ===== */
   prepararCartazesInterativos();
-  /* ===== CORREÇÃO UNIFICADA: FILTROS + PESQUISA ===== */
+ /* ===== FILTROS MECFLIX — VERSÃO ÚNICA ===== */
 
 let categoriaSelecionadaMecflix = "todos";
 let pesquisaSelecionadaMecflix = "";
@@ -2817,31 +2817,34 @@ function normalizarMecflix(texto) {
     .trim();
 }
 
+// FILTRAR FILMES, SÉRIES, ANIMES OU TODOS
 window.filtrarCatalogo = function(categoria) {
   categoriaSelecionadaMecflix = normalizarMecflix(categoria);
 
-  if (
-    categoriaSelecionadaMecflix === "filmes" ||
-    categoriaSelecionadaMecflix === "filme"
-  ) {
+  if (categoriaSelecionadaMecflix === "filmes") {
     categoriaSelecionadaMecflix = "filme";
-  } else if (
-    categoriaSelecionadaMecflix === "series" ||
-    categoriaSelecionadaMecflix === "serie"
-  ) {
+  }
+
+  if (categoriaSelecionadaMecflix === "series") {
     categoriaSelecionadaMecflix = "serie";
-  } else if (
-    categoriaSelecionadaMecflix === "animes" ||
-    categoriaSelecionadaMecflix === "anime"
-  ) {
+  }
+
+  if (categoriaSelecionadaMecflix === "animes") {
     categoriaSelecionadaMecflix = "anime";
-  } else {
+  }
+
+  if (
+    !["filme", "serie", "anime"].includes(
+      categoriaSelecionadaMecflix
+    )
+  ) {
     categoriaSelecionadaMecflix = "todos";
   }
 
   aplicarFiltrosMecflix();
 };
 
+// APLICAR CATEGORIA + PESQUISA
 function aplicarFiltrosMecflix() {
   const cartazes = document.querySelectorAll("#catalogo .movie");
 
@@ -2850,47 +2853,26 @@ function aplicarFiltrosMecflix() {
       cartaz.getAttribute("data-categoria")
     );
 
-    const textoCartaz = normalizarMecflix(cartaz.textContent);
+    const titulo = normalizarMecflix(cartaz.textContent);
 
-    const correspondeCategoria =
+    const categoriaOK =
       categoriaSelecionadaMecflix === "todos" ||
       categoriaCartaz === categoriaSelecionadaMecflix;
 
-    const correspondePesquisa =
-      textoCartaz.includes(pesquisaSelecionadaMecflix);
+    const pesquisaOK =
+      titulo.includes(pesquisaSelecionadaMecflix);
+
+    // Remove conflitos dos filtros antigos
+    cartaz.classList.remove("hidden");
 
     cartaz.style.display =
-      correspondeCategoria && correspondePesquisa ? "" : "none";
+      categoriaOK && pesquisaOK ? "" : "none";
   });
 }
 
-/* Pesquisa sincronizada com os filtros */
-
-document.addEventListener("input", function(event) {
-  const campo = event.target;
-
-  if (!(campo instanceof HTMLInputElement)) return;
-
-  const dentroDaPesquisa =
-    campo.closest(".pesquisa-flutuante") ||
-    campo.matches(
-      '#pesquisa, #campoPesquisa, #inputPesquisa, #pesquisaInput, input[placeholder*="Buscar"], input[placeholder*="buscar"]'
-    );
-
-  if (!dentroDaPesquisa) return;
-
-  event.stopImmediatePropagation();
-
-  pesquisaSelecionadaMecflix = normalizarMecflix(campo.value);
-
-  aplicarFiltrosMecflix();
-}, true);
-  // ===== CONECTAR MENU AOS FILTROS =====
-
+// CONECTAR OS BOTÕES DO MENU
 document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
-
   link.addEventListener("click", function() {
-
     const categoria = this.dataset.filtro;
 
     window.filtrarCatalogo(categoria);
@@ -2900,10 +2882,28 @@ document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
     });
 
     this.classList.add("ativo");
-
   });
-
 });
+
+// CONECTAR A PESQUISA
+document.addEventListener("input", function(event) {
+  const campo = event.target;
+
+  if (!(campo instanceof HTMLInputElement)) return;
+
+  const pesquisa = campo.closest(".pesquisa-flutuante");
+
+  if (!pesquisa) return;
+
+  event.stopImmediatePropagation();
+
+  pesquisaSelecionadaMecflix = normalizarMecflix(campo.value);
+
+  aplicarFiltrosMecflix();
+}, true);
+
+// INICIAR MOSTRANDO TODOS
+aplicarFiltrosMecflix();
 </script>
 </body>
 </html>
