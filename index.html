@@ -2862,13 +2862,75 @@ function aplicarFiltrosMecflix() {
     const pesquisaOK =
       titulo.includes(pesquisaSelecionadaMecflix);
 
-    // Remove conflitos dos filtros antigos
-    cartaz.classList.remove("hidden");
+  
+/* ===== FILTROS MECFLIX CORRIGIDOS ===== */
 
-    cartaz.style.display =
-      categoriaOK && pesquisaOK ? "" : "none";
+let categoriaSelecionadaMecflix = "todos";
+let pesquisaSelecionadaMecflix = "";
+
+function normalizarMecflix(texto) {
+  return String(texto || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+window.filtrarCatalogo = function(categoria) {
+  categoria = normalizarMecflix(categoria);
+
+  if (categoria === "filmes") categoria = "filme";
+  if (categoria === "series") categoria = "serie";
+  if (categoria === "animes") categoria = "anime";
+
+  categoriaSelecionadaMecflix = categoria;
+  aplicarFiltrosMecflix();
+};
+
+function aplicarFiltrosMecflix() {
+  const cartazes = document.querySelectorAll("#catalogo .movie");
+
+  cartazes.forEach(cartaz => {
+    const categoriaCartaz = normalizarMecflix(
+      cartaz.getAttribute("data-categoria")
+    );
+
+    const textoCartaz = normalizarMecflix(cartaz.textContent);
+
+    const categoriaOK =
+      categoriaSelecionadaMecflix === "todos" ||
+      categoriaCartaz === categoriaSelecionadaMecflix;
+
+    const pesquisaOK =
+      textoCartaz.includes(pesquisaSelecionadaMecflix);
+
+    if (categoriaOK && pesquisaOK) {
+      cartaz.style.setProperty("display", "block", "important");
+    } else {
+      cartaz.style.setProperty("display", "none", "important");
+    }
   });
 }
+
+/* Pesquisa */
+document.addEventListener("input", function(event) {
+  const campo = event.target;
+
+  if (!(campo instanceof HTMLInputElement)) return;
+  if (!campo.closest(".pesquisa-flutuante")) return;
+
+  pesquisaSelecionadaMecflix = normalizarMecflix(campo.value);
+  aplicarFiltrosMecflix();
+}, true);
+
+/* Botões do menu */
+document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
+  link.addEventListener("click", function() {
+    window.filtrarCatalogo(this.dataset.filtro);
+  });
+});
+
+/* ===== FIM DOS FILTROS ===== */
 
 // CONECTAR OS BOTÕES DO MENU
 document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
