@@ -1203,6 +1203,11 @@ section.continuar-assistindo {
   opacity: 1;
 }
 
+/* ===== CATÁLOGO DOS CARTAZES ===== */
+.movies {
+
+/* ===== DESTAQUE DOS CARTAZES ===== */
+
 .movie {
   position: relative !important;
   overflow: visible !important;
@@ -1783,37 +1788,18 @@ box-sizing: border-box !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-  /* ===== CARTAZES: ANIMAÇÃO E DESTAQUE ===== */
-
-.movie {
-  transition: transform .3s ease, box-shadow .3s ease,
-              width .3s ease, flex-basis .3s ease !important;
-}
+  /* ===== CORREÇÃO DOS CARTAZES PISCANDO ===== */
 
 @media (hover: hover) and (pointer: fine) {
   .movie:hover {
-    transform: translateY(-5px) scale(1.02) !important;
-    box-shadow: 0 10px 25px rgba(0,0,0,.4) !important;
+    transform: none !important;
+    transition: box-shadow 0.2s ease !important;
   }
 
   .movie:hover img {
-    transform: scale(1.02) !important;
-    filter: brightness(1.05) !important;
+    transform: none !important;
+    filter: none !important;
   }
-}
-
-.movie.destaque {
-  transform: scale(1.05) !important;
-  z-index: 20 !important;
-  overflow: visible !important;
-}
-
-.movie.destaque:hover {
-  transform: scale(1.05) !important;
-}
-
-.movie-resumo {
-  pointer-events: auto !important;
 }
 </style>
 </head>
@@ -2824,28 +2810,65 @@ async function buscarImagensCenas(titulo, card, listaCenas) {
     console.error("Erro ao carregar imagens do painel:", erro);
   }
 }
-// ===== DESTAQUE ESTÁVEL DOS CARTAZES MECFLIX =====
 
-document.addEventListener("click", function(event) {
+// ===== CORREÇÃO DO PISCAR DOS CARTAZES =====
 
-  const card = event.target.closest(".movie");
+document.querySelectorAll(".movie").forEach(card => {
 
-  if (!card) return;
+card.addEventListener("mouseenter", () => {
+  card.classList.add("destaque");
+});
 
-  // Não altera o destaque ao clicar em botões
-  if (event.target.closest("button")) return;
-
-  // Fecha os outros cartazes
-  document.querySelectorAll(".movie.destaque").forEach(outro => {
-    if (outro !== card) {
-      outro.classList.remove("destaque");
-    }
-  });
-
-  // Alterna o cartaz selecionado
-  card.classList.toggle("destaque");
+card.addEventListener("mouseleave", () => {
+  card.classList.remove("destaque");
+});
 
 });
+document.addEventListener("mouseout", event => {
+  if (!(event.target instanceof Element)) return;
+
+  const card = event.target.closest(".movie");
+  if (!card) return;
+
+  if (event.relatedTarget instanceof Node &&
+      card.contains(event.relatedTarget)) return;
+
+  card.classList.remove("destaque");
+});
+
+// Celular: segurar o dedo
+let timerCartaz = null;
+let cartazSegurado = null;
+
+document.addEventListener("pointerdown", event => {
+  if (!(event.target instanceof Element)) return;
+  if (event.pointerType === "mouse") return;
+
+  const card = event.target.closest(".movie");
+  if (!card) return;
+
+  cartazSegurado = card;
+
+  timerCartaz = setTimeout(() => {
+    card.classList.add("destaque");
+  }, 350);
+});
+
+// Soltar o dedo
+function soltarCartaz() {
+  clearTimeout(timerCartaz);
+  timerCartaz = null;
+
+  if (cartazSegurado) {
+    cartazSegurado.classList.remove("destaque");
+    cartazSegurado = null;
+  }
+}
+
+document.addEventListener("pointerup", soltarCartaz);
+document.addEventListener("pointercancel", soltarCartaz);
+
+// Preparação inicial
 /* ===== INICIALIZAÇÃO DOS CARTAZES ===== */
 prepararCartazesInterativos();
 
