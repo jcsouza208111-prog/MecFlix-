@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+CORREÇÃO <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -1801,6 +1801,30 @@ box-sizing: border-box !important;
     filter: none !important;
   }
 }
+  /* ===== CORREÇÃO DEFINITIVA DO PISCA-PISCA ===== */
+
+.movie {
+  transform: none !important;
+  transition: width .3s ease, flex-basis .3s ease !important;
+}
+
+.movie:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.movie:hover img {
+  transform: none !important;
+  filter: none !important;
+}
+
+.movie.destaque {
+  transform: none !important;
+}
+
+.movie.destaque:hover {
+  transform: none !important;
+}
 </style>
 </head>
 <body>
@@ -2810,65 +2834,28 @@ async function buscarImagensCenas(titulo, card, listaCenas) {
     console.error("Erro ao carregar imagens do painel:", erro);
   }
 }
+// ===== DESTAQUE ESTÁVEL DOS CARTAZES MECFLIX =====
 
-// ===== CORREÇÃO DO PISCAR DOS CARTAZES =====
-
-document.querySelectorAll(".movie").forEach(card => {
-
-card.addEventListener("mouseenter", () => {
-  card.classList.add("destaque");
-});
-
-card.addEventListener("mouseleave", () => {
-  card.classList.remove("destaque");
-});
-
-});
-document.addEventListener("mouseout", event => {
-  if (!(event.target instanceof Element)) return;
+document.addEventListener("click", function(event) {
 
   const card = event.target.closest(".movie");
+
   if (!card) return;
 
-  if (event.relatedTarget instanceof Node &&
-      card.contains(event.relatedTarget)) return;
+  // Não altera o destaque ao clicar em botões
+  if (event.target.closest("button")) return;
 
-  card.classList.remove("destaque");
+  // Fecha os outros cartazes
+  document.querySelectorAll(".movie.destaque").forEach(outro => {
+    if (outro !== card) {
+      outro.classList.remove("destaque");
+    }
+  });
+
+  // Alterna o cartaz selecionado
+  card.classList.toggle("destaque");
+
 });
-
-// Celular: segurar o dedo
-let timerCartaz = null;
-let cartazSegurado = null;
-
-document.addEventListener("pointerdown", event => {
-  if (!(event.target instanceof Element)) return;
-  if (event.pointerType === "mouse") return;
-
-  const card = event.target.closest(".movie");
-  if (!card) return;
-
-  cartazSegurado = card;
-
-  timerCartaz = setTimeout(() => {
-    card.classList.add("destaque");
-  }, 350);
-});
-
-// Soltar o dedo
-function soltarCartaz() {
-  clearTimeout(timerCartaz);
-  timerCartaz = null;
-
-  if (cartazSegurado) {
-    cartazSegurado.classList.remove("destaque");
-    cartazSegurado = null;
-  }
-}
-
-document.addEventListener("pointerup", soltarCartaz);
-document.addEventListener("pointercancel", soltarCartaz);
-
-// Preparação inicial
 /* ===== INICIALIZAÇÃO DOS CARTAZES ===== */
 prepararCartazesInterativos();
 
