@@ -1358,7 +1358,7 @@ section.continuar-assistindo {
   }
 }
     /* ===== PAINEL LATERAL DO CARTAZ SELECIONADO ===== */
-po
+
 .movie.destaque {
   flex-basis: 590px !important;
   width: 590px !important;
@@ -1801,181 +1801,6 @@ box-sizing: border-box !important;
     filter: none !important;
   }
 }
-/* ===== TOP 10 MECFLIX ===== */
-
-.top10 {
-  background: #080808;
-  padding: 45px 0;
-}
-
-.top10-sub {
-  color: #aaa;
-  margin-bottom: 25px;
-}
-
-.lista-top10 {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  padding: 20px 10px 30px;
-  scroll-behavior: smooth;
-}
-
-.item-top10 {
-  flex: 0 0 190px;
-  position: relative;
-  cursor: pointer;
-  transition: transform .3s ease;
-}
-
-.item-top10:hover {
-  transform: translateY(-8px) scale(1.04);
-}
-
-.numero-top10 {
-  position: absolute;
-  left: -12px;
-  bottom: -15px;
-  font-size: 115px;
-  font-weight: 900;
-  line-height: 1;
-  color: #080808;
-  -webkit-text-stroke: 2px #f5bd35;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.item-top10 img {
-  width: 155px;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-  margin-left: 30px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.5);
-}
-
-.nome-top10 {
-  margin: 12px 0 0 30px;
-  font-size: 13px;
-  font-weight: bold;
-  color: white;
-  max-width: 155px;
-}
-
-.lista-top10::-webkit-scrollbar {
-  height: 6px;
-}
-
-.lista-top10::-webkit-scrollbar-thumb {
-  background: #555;
-  border-radius: 10px;
-}
-
-@media(max-width:760px) {
-  .item-top10 {
-    flex: 0 0 155px;
-  }
-
-  .item-top10 img {
-    width: 125px;
-  }
-
-  .numero-top10 {
-    font-size: 95px;
-  }
-
-  .nome-top10 {
-    font-size: 12px;
-    max-width: 125px;
-  }
-}
- .lista-top10 {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  gap: 20px;
-  overflow-x: auto;
-  padding: 20px 15px 30px;
-  scroll-behavior: smooth;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.item-top10 {
-  flex: 0 0 190px;
-  width: 190px;
-  min-width: 190px;
-  position: relative;
-  cursor: pointer;
-  transition: transform .3s ease;
-}
-
-.item-top10:hover {
-  transform: translateY(-8px) scale(1.04);
-}
-
-.item-top10 img {
-  display: block;
-  width: 155px;
-  height: 233px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-left: 30px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.5);
-}
-
-.numero-top10 {
-  position: absolute;
-  left: -5px;
-  bottom: 25px;
-  font-size: 100px;
-  font-weight: 900;
-  line-height: 1;
-  color: #080808;
-  -webkit-text-stroke: 2px #f5bd35;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.nome-top10 {
-  margin: 12px 0 0 30px;
-  font-size: 13px;
-  font-weight: bold;
-  color: white;
-  max-width: 155px;
-}
-
-.lista-top10::-webkit-scrollbar {
-  height: 6px;
-}
-
-.lista-top10::-webkit-scrollbar-thumb {
-  background: #555;
-  border-radius: 10px;
-}
-
-@media(max-width:760px) {
-  .item-top10 {
-    flex: 0 0 155px;
-    width: 155px;
-    min-width: 155px;
-  }
-
-  .item-top10 img {
-    width: 125px;
-    height: 188px;
-  }
-
-  .numero-top10 {
-    font-size: 85px;
-  }
-
-  .nome-top10 {
-    font-size: 12px;
-    max-width: 125px;
-  }
-}
 </style>
 </head>
 <body>
@@ -2056,23 +1881,6 @@ box-sizing: border-box !important;
     </div>
   </div>
 </section>
-  
-<!-- ===== TOP 10 MECFLIX ===== -->
-<section class="top10" id="top10">
-  <div class="wrap">
-
-    <h2 class="section-title">🔥 TOP 10 FILMES</h2>
-    <div id="top10Filmes" class="lista-top10"></div>
-
-    <h2 class="section-title">🔥 TOP 10 SÉRIES</h2>
-    <div id="top10Series" class="lista-top10"></div>
-
-    <h2 class="section-title">🔥 TOP 10 ANIMES</h2>
-    <div id="top10Animes" class="lista-top10"></div>
-
-  </div>
-</section>
-
 <!-- ===== CONTINUAR ASSISTINDO ===== -->
 <section class="continuar-assistindo" id="continuarAssistindo">
   <div class="wrap">
@@ -2567,79 +2375,7 @@ botaoFavorito.onclick = function(event) {
 
 card.appendChild(botaoFavorito);
   catalogo.appendChild(card);
-}); 
-  
-
-// ===== RANKINGS TOP 10 MECFLIX =====
-
-function carregarTop10(categoria, id) {
-  const lista = document.getElementById(id);
-  if (!lista) return;
-
-  const titulos = novosTitulos
-    .filter(item => item[1] === categoria)
-    .slice(0, 10);
-
-  titulos.forEach(([titulo, tipo, poster]) => {
-    const cardOriginal = [...document.querySelectorAll(".movie")]
-      .find(card =>
-        card.dataset.categoria === categoria &&
-        card.querySelector("strong")?.textContent.trim() === titulo
-      );
-
-    const item = document.createElement("article");
-    item.className = "item-top10";
-
-    const numero = document.createElement("span");
-    numero.className = "numero-top10";
-    numero.textContent = lista.children.length + 1;
-
-    const imagem = document.createElement("img");
-
-    // Usa a capa do catálogo ou o endereço original do cartaz
-    imagem.src = cardOriginal?.querySelector("img")?.src ||
-      "https://image.tmdb.org/t/p/w500/" + poster;
-
-    imagem.alt = titulo;
-    imagem.loading = "lazy";
-
-    imagem.onerror = function() {
-      this.src = "https://placehold.co/500x750/181818/ffffff?text=" +
-        encodeURIComponent(titulo);
-    };
-
-    // Acompanha possíveis correções da capa no catálogo
-    if (cardOriginal) {
-      const imagemOriginal = cardOriginal.querySelector("img");
-
-      if (imagemOriginal) {
-        const observador = new MutationObserver(() => {
-          imagem.src = imagemOriginal.src;
-        });
-
-        observador.observe(imagemOriginal, {
-          attributes: true,
-          attributeFilter: ["src"]
-        });
-      }
-
-      item.onclick = () => cardOriginal.click();
-    }
-
-    const nome = document.createElement("div");
-    nome.className = "nome-top10";
-    nome.textContent = titulo;
-
-    item.append(numero, imagem, nome);
-    lista.appendChild(item);
-  });
-}
-
-carregarTop10("filme", "top10Filmes");
-carregarTop10("serie", "top10Series");
-carregarTop10("anime", "top10Animes");
-
-  // ===== SISTEMA DE AVALIAÇÃO MECFLIX =====
+});// ===== SISTEMA DE AVALIAÇÃO MECFLIX =====
 function adicionarAvaliacoes() {
   document.querySelectorAll(".movie").forEach(card => {
     if (card.querySelector(".avaliacao-publico")) return;
@@ -3212,8 +2948,6 @@ document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
 });
 
 atualizarCatalogoMecflix();
-  
-
 </script>
 </body>
 </html>
