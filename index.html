@@ -1358,7 +1358,7 @@ section.continuar-assistindo {
   }
 }
     /* ===== PAINEL LATERAL DO CARTAZ SELECIONADO ===== */
-
+po
 .movie.destaque {
   flex-basis: 590px !important;
   width: 590px !important;
@@ -3145,69 +3145,6 @@ document.querySelectorAll(".navlinks [data-filtro]").forEach(link => {
 
 atualizarCatalogoMecflix();
   
-// ===== TOP 10 MECFLIX =====
-
-const titulosTop10 = [
-  ["Interestelar", "filme"],
-  ["Breaking Bad", "serie"],
-  ["One Piece", "anime"],
-  ["Vingadores: Ultimato", "filme"],
-  ["Stranger Things", "serie"],
-  ["Jujutsu Kaisen", "anime"],
-  ["Batman", "filme"],
-  ["The Boys", "serie"],
-  ["Dragon Ball Z", "anime"],
-  ["Homem-Aranha: Sem Volta Para Casa", "filme"]
-];
-
-async function carregarTop10() {
-  const lista = document.getElementById("listaTop10");
-
-  if (!lista) return;
-
-  for (let i = 0; i < titulosTop10.length; i++) {
-    const [titulo, categoria] = titulosTop10[i];
-
-    const tipo = categoria === "filme" ? "movie" : "tv";
-
-    const item = document.createElement("div");
-    item.className = "item-top10";
-
-    item.innerHTML = `
-      <span class="numero-top10">${i + 1}</span>
-      <img src="https://placehold.co/500x750/181818/ffffff?text=Carregando"
-           alt="${titulo}">
-      <div class="nome-top10">${titulo}</div>
-    `;
-
-    lista.appendChild(item);
-
-    try {
-      const resposta = await fetch(
-        `https://api.themoviedb.org/3/search/${tipo}?api_key=${TMDB_API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
-      );
-
-      const dados = await resposta.json();
-
-      if (dados.results && dados.results.length > 0) {
-        const resultado = dados.results.find(r =>
-          (r.title || r.name || "").toLowerCase() === titulo.toLowerCase()
-        ) || dados.results[0];
-
-        if (resultado.poster_path) {
-          item.querySelector("img").src =
-            "https://image.tmdb.org/t/p/w500" + resultado.poster_path;
-        }
-      }
-    } catch (erro) {
-      console.error("Erro no TOP 10:", titulo, erro);
-    }
-
-    item.onclick = () => buscarTrailer(titulo, categoria);
-  }
-}
-
-carregarTop10();
 
 </script>
 </body>
